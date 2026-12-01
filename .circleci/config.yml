@@ -1,0 +1,16 @@
+version: 2.1
+jobs:
+  proof:
+    docker:
+      - image: cimg/node:22.0
+    steps:
+      - checkout
+      - run:
+          name: proof
+          command: |
+            node -v
+            echo "circleci proof OK"
+workflows:
+  proof-workflow:
+    jobs:
+      - proof
